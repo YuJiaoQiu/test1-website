@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6个输入框页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+        
+        .autocomplete-note {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        #submitBtn {
+            background-color: #4a90e2;
+            color: white;
+        }
+        
+        #submitBtn:hover {
+            background-color: #3a80d2;
+        }
+        
+        #resetBtn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        #resetBtn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* 密码输入弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .modal-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .modal-input-group {
+            margin-bottom: 20px;
+        }
+        
+        .modal-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .modal-input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        #confirmBtn {
+            background-color: #4a90e2;
+            color: white;
+            padding: 10px 20px;
+        }
+        
+        #cancelBtn {
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 10px 20px;
+        }
+        
+        .info-message {
+            color: #666;
+            font-size: 14px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>6个输入框表单</h1>
+        
+        <form id="simpleForm">
+            <!-- 输入框1 -->
+            <div class="input-group">
+                <label for="fullname">姓名</label>
+                <input type="text" id="fullname" autocomplete="name">
+                <div class="autocomplete-note">autocomplete="name"</div>
+            </div>
+            
+            <!-- 姓和名分开 -->
+            <div class="input-group">
+                <label for="lastname">姓 (Last Name)</label>
+                <input type="text" id="lastname" autocomplete="family-name">
+                <div class="autocomplete-note">autocomplete="family-name"</div>
+            </div>
+            
+            <div class="input-group">
+                <label for="firstname">名 (First Name)</label>
+                <input type="text" id="firstname" autocomplete="given-name">
+                <div class="autocomplete-note">autocomplete="given-name"</div>
+            </div>
+            
+            <!-- 输入框2 -->
+            <div class="input-group">
+                <label for="useremail">邮箱</label>
+                <input type="email" id="useremail" autocomplete="email">
+                <div class="autocomplete-note">autocomplete="email"</div>
+            </div>
+            
+            <!-- 输入框3 -->
+            <div class="input-group">
+                <label for="userphone">电话</label>
+                <input type="tel" id="userphone" autocomplete="tel">
+                <div class="autocomplete-note">autocomplete="tel"</div>
+            </div>
+            
+            <!-- 输入框7 -->
+            <div class="input-group">
+                <label for="usercity">城市</label>
+                <input type="text" id="usercity" autocomplete="address-level2">
+                <div class="autocomplete-note">autocomplete="address-level2"</div>
+            </div>
+            
+            <!-- 输入框8 -->
+            <div class="input-group">
+                <label for="userprovince">省份</label>
+                <input type="text" id="userprovince" autocomplete="address-level1">
+                <div class="autocomplete-note">autocomplete="address-level1"</div>
+            </div>
+            
+            <!-- 输入框9 -->
+            <div class="input-group">
+                <label for="usercountry">国家</label>
+                <input type="text" id="usercountry" autocomplete="country">
+                <div class="autocomplete-note">autocomplete="country"</div>
+            </div>
+            
+            <!-- 输入框5 -->
+            <div class="input-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" autocomplete="username">
+                <div class="autocomplete-note">autocomplete="username"</div>
+            </div>
+            
+            <!-- 输入框6 -->
+            <div class="input-group">
+                <label for="userpassword">密码</label>
+                <input type="password" id="userpassword" autocomplete="new-password">
+                <div class="autocomplete-note">autocomplete="new-password"</div>
+            </div>
+            
+            <div class="buttons">
+                <button type="submit" id="submitBtn">提交</button>
+                <button type="reset" id="resetBtn">重置</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 密码输入弹窗 -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>确认提交</h2>
+                <p>请输入任意密码以确认提交表单</p>
+            </div>
+            
+            <div class="modal-input-group">
+                <label for="verifyPassword">输入密码</label>
+                <input type="password" id="verifyPassword" placeholder="输入任意密码">
+                <div class="info-message">输入任意密码后点击确认即可跳转</div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button id="cancelBtn">取消</button>
+                <button id="confirmBtn">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 表单提交处理
+        document.getElementById('simpleForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // 阻止表单默认提交行为
+            
+            // 显示密码输入弹窗
+            document.getElementById('passwordModal').style.display = 'flex';
+            document.getElementById('verifyPassword').focus();
+        });
+        
+        // 确认按钮点击事件 - 直接跳转到百度
+        document.getElementById('confirmBtn').addEventListener('click', function() {
+            // 检查是否输入了密码
+            const verifyPassword = document.getElementById('verifyPassword').value;
+            
+            if (verifyPassword.trim() === "") {
+                alert('请输入密码！');
+                document.getElementById('verifyPassword').focus();
+                return;
+            }
+            
+            // 显示跳转提示
+            alert('正在跳转到百度...');
+            
+            // 关闭弹窗并跳转到百度
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('verifyPassword').value = '';
+            
+            // 跳转到百度页面
+            window.location.href = 'https://www.baidu.com';
+        });
+        
+        // 取消按钮点击事件
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('verifyPassword').value = '';
+        });
+        
+        // 按Enter键在密码输入框中确认
+        document.getElementById('verifyPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('confirmBtn').click();
+            }
+        });
+        
+        // 点击模态框外部关闭弹窗
+        document.getElementById('passwordModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                document.getElementById('passwordModal').style.display = 'none';
+                document.getElementById('verifyPassword').value = '';
+            }
+        });
+        
+        // 为所有输入框添加简单的焦点效果
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.backgroundColor = '#f9f9f9';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    </script>
+</body>
+</html>
